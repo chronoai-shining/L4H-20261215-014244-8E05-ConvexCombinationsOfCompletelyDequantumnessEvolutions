@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b38851729bc5099bcf7e3d6b6c9803335faa5d027e0043bceac2f9c1c48a4a55",
-      "source": {
-        "revision": "3456794fd14573f76094fa9e4e60574b708d0939",
-        "path": "README.md",
-        "sha256": "fe885f15753bbf2ac7ec10ddb519c22b0c9970d710a5d605ab6db10a204c2bf6",
-        "authors": [
-          "Hongting Song",
-          "Nan Li"
-        ],
-        "locator": "Section Five, page ten of the journal PDF, the second numbered question in the paragraph on problems for further investigation and the following sentence specifying the mixture",
-        "prior_credit": "Song and Li posed the question and proved that the derivative condition for completely dequantumness evolution can be tested on two-state ensembles."
-      },
       "reading": {
         "en": {
           "statement": "Let $\\mathcal E=((p_i,\\rho_i))_{i=1}^n$ be any finite single-qubit ensemble. The weights satisfy $p_i\\geq 0$ and $\\sum_i p_i=1$, and the states $\\rho_i$ are positive semidefinite complex matrices of trace one. Define its quantumness by\n\n$$\nQ(\\mathcal E)=-\\sum_{i,j=1}^n p_i p_j\\,\\operatorname{tr}\\bigl([\\rho_i,\\rho_j]^2\\bigr),\n\\qquad [A,B]=AB-BA.\n$$\n\nAt each time $t\\geq 0$, an evolution $\\Lambda=(\\Lambda_t)_{t\\geq 0}$ gives a complex-linear, completely positive, trace-preserving map from $M_2(\\mathbb C)$ to itself. It acts on the ensemble by $\\Lambda_t(\\mathcal E)=((p_i,\\Lambda_t(\\rho_i)))_{i=1}^n$. The evolution is completely dequantumness if, for every finite ensemble and every $t\\geq 0$, the derivative $\\frac{d}{dt}Q(\\Lambda_t(\\mathcal E))$ exists and is nonpositive, with the right derivative at time zero.\n\nFor every pair of completely dequantumness evolutions $\\Lambda,\\Phi$ and every fixed weight $\\alpha\\in[0,1]$, is the evolution given by the pointwise mixture $\\Psi_t=\\alpha\\Lambda_t+(1-\\alpha)\\Phi_t$ also completely dequantumness?",
@@ -36,7 +23,44 @@
           "title": "完全去量子性演化在凸组合下封闭吗？",
           "value": "此问题判定以固定概率混合两条单量子比特演化，是否仍能使每个输入系综的量子性在整个演化过程中单调不增。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "混合权重为零或一时分别返回 Φ 或 Λ。零时刻使用右导数。零权重项可删去，空系综因权重总和为零而不合格，单态系综的量子性恒为零。零辅助维数的扩张在零空间上自动保持半正定，正辅助维数中的一维检验给出普通正性。",
+        "correspondence": {
+          "conclusion": "冻结命题以肯定极性陈述封闭性。同一个 α 用于所有时刻，逐时混合的通道须在每个非负时刻完全正保迹，而且对每个有限输入系综在每个非负时刻都有存在且非正的量子性导数。",
+          "correspondence": "Target 第 5 至 22 行实现矩阵、复线性通道、完全正性、保迹、系综与量子性。第 23 至 31 行对非负时刻和所有有限系综定义导数条件。第 32 至 35 行量化两条演化和一个独立于时间的实权重，并对逐时混合调用同一谓词。 https://github.com/lean4human/L4H-20261215-014244-8E05-ConvexCombinationsOfCompletelyDequantumnessEvolutions/blob/3456794fd14573f76094fa9e4e60574b708d0939/README.md#L3-L22 https://github.com/lean4human/L4H-20261215-014244-8E05-ConvexCombinationsOfCompletelyDequantumnessEvolutions/blob/3456794fd14573f76094fa9e4e60574b708d0939/lean/targets/proposition/Target.lean#L5-L35",
+          "definitions": "第 2 节式（1）用状态交换子平方的迹定义系综量子性，式（2）给出单量子比特两态系综的 Bloch 向量公式。第 3 节开头定义复线性、完全正、保迹通道对系综的逐态作用。第 4 节开头用每个系综和每个非负时刻的量子性导数定义完全去量子性。 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=2 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=3 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=6",
+          "hypotheses": "取任意两条单量子比特演化 Λ 和 Φ。每条演化在每个非负时刻都是完全正保迹的，并且对每个有限输入系综的量子性轨迹都有非正导数。α 是零到一之间的固定实数，包含两个端点。",
+          "reviewer": "site-review-ThEW6qVV3dEHxdy4D1hbKc1YPy9xJ1q2ih-3KCsDC-g",
+          "scope": "审核覆盖修订 1 冻结的第 5 节第 2 问及其定义、量词和归功。论文第 5 节第 1 问的非幺零量子性功率，以及第 3 节的两态去量子性功率严格间隙，各有自己的陈述。原题作者的两态检验是定义的等价判据。随附准备回执还记录了本题的解析反例。 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=5 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=6 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=10",
+          "source_statement": "Hongting Song 与 Nan Li 在期刊 PDF 第 10 页第 5 节的第 2 问询问，两条完全去量子性演化的凸组合是否仍然完全去量子性。下一句明确给出 αΛ + (1 − α)Φ。第 4 节第 6 页把这些通道解释为随时间变化的演化。 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=6 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=10"
+        },
+        "dependencies": "Target 导入 Mathlib，使用有限和、复平方矩阵及半正定性、复线性映射、矩阵迹与半轴内导数。对应论证用矩阵单位展开张量扩张，用交换子的反厄米性说明迹的实部保持原量度，用第 4 节的成对求和说明两态检验。",
+        "domains": "状态为迹一的半正定二阶复矩阵。有限系综允许任意有限长度，权重为实数且非负、总和为一。演化在非负实时间上取复线性通道值。完全正性量化每个有限正辅助维数。混合权重遍历实闭区间零到一。",
+        "evidence": {
+          "audit_sha256": "4b0a7bc97a1194b2dec43519e3f1663578894994f9269eff427cc41c27da3574",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e0f803a20996bfbf839f05694b6989b170db605d210eb541448a253c31c48be7"
+        },
+        "nonvacuity": "恒等演化满足所有通道与导数前提。由任意随时间变化的酉矩阵给出的逐时酉共轭也保持所有系综的量子性。等权的两个不对易纯态是合法输入，并可见证混合后的量子性恢复。",
+        "preparer": "site-publication-3456794fd14573f76094fa9e4e60574b708d0939",
+        "reviewer": "site-review-ThEW6qVV3dEHxdy4D1hbKc1YPy9xJ1q2ih-3KCsDC-g",
+        "source_sha256": "fe885f15753bbf2ac7ec10ddb519c22b0c9970d710a5d605ab6db10a204c2bf6",
+        "target_digest": "b38851729bc5099bcf7e3d6b6c9803335faa5d027e0043bceac2f9c1c48a4a55"
+      },
+      "source": {
+        "authors": [
+          "Hongting Song",
+          "Nan Li"
+        ],
+        "locator": "Section Five, page ten of the journal PDF, the second numbered question in the paragraph on problems for further investigation and the following sentence specifying the mixture",
+        "path": "README.md",
+        "prior_credit": "Song and Li posed the question and proved that the derivative condition for completely dequantumness evolution can be tested on two-state ensembles.",
+        "revision": "3456794fd14573f76094fa9e4e60574b708d0939",
+        "sha256": "fe885f15753bbf2ac7ec10ddb519c22b0c9970d710a5d605ab6db10a204c2bf6"
+      },
+      "state": "ready",
+      "target_digest": "b38851729bc5099bcf7e3d6b6c9803335faa5d027e0043bceac2f9c1c48a4a55"
     }
   }
 }
