@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 0 时空和为零，违反归一条件。n = 1 时权重必为一，交换子为零。",
+      "clause": "finite-ensemble",
+      "conclusion": "删除任何零权重项时，其所在行和列的 pᵢpⱼ 全为零，且留下的权重总和仍为一。逐时通道保持权重恒定，所以删项前后轨迹和导数相同。",
+      "definitions": "权重逐项非负且总和为一。每项是迹为一的半正定二阶复矩阵。重新编号同时置换双重求和的两个指标，量子性不变。",
+      "dependencies": "有限索引、有限和、复矩阵的半正定性和迹。",
+      "hypotheses": "输入态可混可纯且可重复。权重与状态一同任取，演化的时间参数不进入输入权重。",
+      "nonvacuity": "可取一项权重为一的最大混合态。也可取两个权重均为二分之一、且 Bloch 方向互相正交的纯态。",
+      "quantifiers": "每个 n ∈ ℕ、每个实数权重族和每个二阶复矩阵族，只要满足 isEnsemble，就进入第 25 至 31 行的全称检验。任一 n 项有限系综可由 Fin n 编号。",
+      "scope_and_credit": "逐字证据为 README 第 5 行及 Target 第 16 至 18 行。概率系综来自论文第 1 至 2 页，第 4 节据此量化所有系综。 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=1 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=2 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对角交换子为零，所有状态两两对易时整个量度为零。正交 Bloch 方向的等权纯态给出量子性四分之一。",
+      "clause": "ensemble-quantumness",
+      "conclusion": "C² = −C†C，其迹为实数且非正，取实部因而保留式（1）的值。交换次序只改变 C 的符号，平方保持相同。两态等权时两项非零有序对共同给出式（2）的归一。",
+      "definitions": "交换子 C = AB − BA 使用矩阵乘法。Target 先计算 C² 的复迹，再取实部，乘以实权重积并对全和取负。",
+      "dependencies": "复矩阵的乘法、共轭转置和迹，及实有限和。",
+      "hypotheses": "A 与 B 为半正定态，故均厄米，C† = −C。",
+      "nonvacuity": "选 Pauli X 和 Pauli Y 的正一特征态，交换子为 i 倍 Pauli Z 的一半，其平方的迹是负二分之一。",
+      "quantifiers": "对每个合格系综，求和遍历 Fin n 的全部有序指标对，包括对角项。公式按同样方式应用于每个时刻的输出系综。",
+      "scope_and_credit": "逐字证据为 README 第 8 至 9 行及 Target 第 20 至 22 行。论文第 2 页按式（1）采用 [24] 的交换子量度并推导两态式（2）。文献 [24] 在第 11 页署名 S. Luo、N. Li 和 S. Fu。 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=2 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零时刻已要求 CPTP。论文第 4 节开头的操作定义取每个 t ≥ 0，数学见证还满足零时刻为恒等通道的初始约定。",
+      "clause": "time-indexed-channel",
+      "conclusion": "任一半轴演化都有实轴扩展，任一实轴演化也可限制到半轴。CPTP 逐点检验和半轴内导数仅依赖半轴上的值，所以扩展值不影响谓词。",
+      "definitions": "Fin 2 给矩阵的两个行列索引。Channel 类型为从 M₂(ℂ) 到自身的复线性映射，Evolution 用实时间到 Channel 的函数表示。",
+      "dependencies": "复线性映射类型、实数次序、完全正性和保迹两个分量。",
+      "hypotheses": "CPTP 是关于非负时间的逐时条件。第 24 行与第 27 至 31 行都只检验闭半轴。在定义域外用任意复线性映射填充即可扩展论文的半轴演化。",
+      "nonvacuity": "恒等通道的常值族与连续的逐时酉共轭族均是此类型上的具体演化。",
+      "quantifiers": "对每条参与定义的演化及每个实数 t，只要 0 ≤ t，就要求 isCPTP (evolution t)。",
+      "scope_and_credit": "逐字证据为 README 第 12 行及 Target 第 5 至 7 行，时间限制在第 24 行。CPTP 定义见论文第 1、3 页，时间演化的解释见第 6 页。 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=1 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=3 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "辅助维数为零时矩阵索引为空，只有空矩阵，扩张保持半正定性自动成立。",
+      "clause": "complete-positivity",
+      "conclusion": "对所有正维数，此条件正是 channel 与辅助恒等映射的张量积为正。特别地，辅助维数为一时给出通道对输入态的普通正性。",
+      "definitions": "将 X 展开为 Σ X((a,c),(b,d)) E(a,b) ⊗ E(c,d)。第 12 至 14 行把第一因子的矩阵单位 E(a,b) 送入 channel，保留第二因子的 E(c,d)，乘上同一个输入系数后取各个输出矩阵元。",
+      "dependencies": "矩阵单位、复线性、张量积的逐项展开与矩阵半正定性。",
+      "hypotheses": "X 任取半正定复矩阵。channel 的复线性使得按基展开后逐项施加映射等于其张量扩张。",
+      "nonvacuity": "恒等通道的每个辅助扩张都是恒等映射。酉共轭的扩张由 U ⊗ I 共轭，同样映半正定矩阵为半正定。",
+      "quantifiers": "对每个自然数 n 和每个以 Fin 2 × Fin n 为索引的半正定复矩阵 X，要求扩张的输出半正定。此 n 是辅助空间维数，独立于系综长度。",
+      "scope_and_credit": "逐字证据为 README 第 22 行及 Target 第 9 至 14 行。论文第 1、3 页使用完全正通道，冻结定义补明量化所有有限辅助维数的标准含义。 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=1 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零矩阵的迹等式由线性立即得到。任意迹一半正定输入，包括秩一纯态，均由同一等式覆盖。",
+      "clause": "trace-preservation",
+      "conclusion": "对迹为一的输入态，等式保证输出迹仍为一。若从只在密度矩阵上保持单位迹表述，任意 Hermitian 矩阵可分解为正负半正定部分，各非零部分可按迹归一。再分解任意复矩阵的 Hermitian 实部与虚部，便得到同一个全矩阵保迹条件。",
+      "definitions": "Matrix.trace 对对角元求和，等式两端均为复数。线性映射与迹的复线性使保迹性质可在线性生成元上检验。",
+      "dependencies": "复线性、矩阵迹的线性和循环性。",
+      "hypotheses": "通道为复线性，保迹条件与完全正性取合取。",
+      "nonvacuity": "恒等映射保迹，酉共轭也由迹的循环性保迹。",
+      "quantifiers": "在每个非负时刻，对通道作用前后的每个二阶复矩阵 X 比较迹。",
+      "scope_and_credit": "逐字证据为 README 第 12 行及 Target 第 15 行。保迹通道见论文第 1 页及第 3 节开头。 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=1 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零权重项在输入与输出同时可删去。恒等通道逐态返回原矩阵，并保留包括重复项在内的权重族。",
+      "clause": "ensemble-action",
+      "conclusion": "一维辅助扩张保证输出半正定，迹等式保证输出迹为一。权重沿时间固定，故每个时刻的输出仍是一个合法系综，且求导的是同一输入系综的输出轨迹。",
+      "definitions": "输出系综仍由 n 和原权重表示，状态函数为 i ↦ evolution u (states i)。量子性在这一输出系综上计算。",
+      "dependencies": "通道的一维正性、保迹和有限系综的权重归一。",
+      "hypotheses": "每个 u ≥ 0 的通道均完全正保迹，输入系综已通过归一化及密度矩阵检验。",
+      "nonvacuity": "在酉共轭演化中，每个矩阵被同一个酉算子共轭，系综仍然保有各态原有权重。",
+      "quantifiers": "对任意已固定的 n、权重、状态及半轴时刻 u，逐个对索引 i 的输入态施加同一通道 evolution u。",
+      "scope_and_credit": "逐字证据为 README 第 12 行及 Target 第 30 行。与第 3 节开头定义的 Λ(E) 相符。 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t = 0 的导数为右导数。d = 0 合格，所有恒定量子性轨迹均通过。",
+      "clause": "derivative-condition",
+      "conclusion": "对固定系综存在且非正的导数推出轨迹在闭半轴单调不增，由中值定理可在任意有限子区间比较端点。反向的导数符号判断需导数存在。第 4 节两态判据可对每对状态取等权两项，单独检验该对的 −tr(C²) 轨迹。量子性是这些轨迹的有限非负加权和，导数存在性及非正性随之传递。反向蕴含来自两态系综本身属于全称域。",
+      "definitions": "HasDerivWithinAt 沿 Set.Ici 0 检验实值轨迹的导数。t > 0 时半轴含 t 的邻域，得到通常导数。t = 0 时沿半轴逼近，得到右导数。",
+      "dependencies": "半轴内导数及其唯一性，有限加权和的求导，以及第 4 节基于式（1）的成对分解。",
+      "hypotheses": "直接给轨迹的导数存在性和符号条件。任取同一输入系综，并固定随时间求值时沿用的权重。",
+      "nonvacuity": "恒等或逐时酉共轭让每个交换子平方在迹下保持原值，从而每个轨迹都有 d = 0。",
+      "quantifiers": "先全称量化每个合格有限系综，再全称量化每个非负时刻 t。每对系综和时刻各自有一个实导数见证 d。",
+      "scope_and_credit": "逐字证据为 README 第 12 行及 Target 第 25 至 31 行。Song 与 Li 在第 6 页给出导数定义并证明两态检验。零时刻的右导数是冻结题面对半轴上导数的明确约定。 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α = 0 或 1 给出原有演化。反例在内部权重 α = 1/2 和正时刻成立。两支及其混合在零时刻都是恒等通道，且量子性轨迹光滑。",
+      "clause": "convex-closure",
+      "conclusion": "准备回执取 Λₜ(X) = X、Φₜ(X) = Uₜ X Uₜ†，其中 Uₜ = diag(1, exp(it))。辅助扩张是酉共轭，迹保持，且 [UₜAUₜ†, UₜBUₜ†]² = Uₜ[A,B]²Uₜ†。所以每支对每个系综都保持量子性。取 α = 1/2，输入为等权、Bloch 向量分别是 (1,0,0) 和 (0,1,0) 的两纯态。混合把输出向量变为 (a,b,0) 和 (−b,a,0)，其中 a = (1 + cos t)/2、b = sin t/2。其叉积模为 a² + b² = (1 + cos t)/2。按式（2），混合轨迹为 (1 + cos t)²/16，时间导数为 −(1 + cos t) sin t / 8。在 t = 3π/2 导数为 1/8。该点位于半轴内部，导数唯一，所以该系综违反非正导数的结论，否定全称封闭性。",
+      "definitions": "混合在复线性映射空间中逐时取 αΛₜ + (1 − α)Φₜ。Complex.ofReal 将两个实系数嵌入复数。正向冻结命题是这一混合满足同一个完全去量子性谓词。",
+      "dependencies": "半正定矩阵的凸性、迹线性、酉共轭下迹不变、Bloch 平面旋转、论文的两态量子性公式和实微积分。",
+      "hypotheses": "任一时刻，两条通道的辅助扩张都保持半正定。非负实系数的加权和仍半正定，两系数和为一则由迹的线性得到保迹。",
+      "nonvacuity": "反例实现了两个分支前提。混合在 t = π 的量子性为零，在 t = 2π 恢复为 1/4，显示存在严格回升。",
+      "quantifiers": "两条演化与一个实标量 α 都外层全称量化。两个演化分别满足完全去量子性，α 满足 0 ≤ α ≤ 1。函数体中的每个时刻共用这一个 α。",
+      "scope_and_credit": "逐字证据为 README 第 14 行及 Target 第 32 至 35 行。原问和两项混合归 Song 与 Li。这里复核的否定见证来自本题准备阶段的回执，其证据为解析计算。 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=2 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=10",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e0f803a20996bfbf839f05694b6989b170db605d210eb541448a253c31c48be7",
+  "repository": "lean4human/L4H-20261215-014244-8E05-ConvexCombinationsOfCompletelyDequantumnessEvolutions",
+  "reviewer_operation": "site-review-ThEW6qVV3dEHxdy4D1hbKc1YPy9xJ1q2ih-3KCsDC-g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261215-014244-8E05-ConvexCombinationsOfCompletelyDequantumnessEvolutions 的管理登记为 HTTP 200，登记修订与发布修订均为 1。冻结审查回执也是 HTTP 200，正文与 review-context.json 一致并记为 awaiting_review。README 与 Target 的固定链接和登记的发布目录都定位到提交 3456794fd14573f76094fa9e4e60574b708d0939。README 第 1、5 至 14、18、22 行的标题、陈述、出处和定义与登记、英文版及实施请求逐字一致。登记与实施请求的中文文案和作者资料一致。两份 leanStatement、实施件 Target.lean 和冻结 Target.lean 逐字节相同，包括末尾换行。重算 SHA-256 为 b38851729bc5099bcf7e3d6b6c9803335faa5d027e0043bceac2f9c1c48a4a55。 https://github.com/lean4human/L4H-20261215-014244-8E05-ConvexCombinationsOfCompletelyDequantumnessEvolutions/blob/3456794fd14573f76094fa9e4e60574b708d0939/README.md https://github.com/lean4human/L4H-20261215-014244-8E05-ConvexCombinationsOfCompletelyDequantumnessEvolutions/blob/3456794fd14573f76094fa9e4e60574b708d0939/lean/targets/proposition/Target.lean\n\n固定期刊 PDF 共 12 页，SHA-256 为 4c696711c54807545c83eea1490e237ffb94685e05e1be216b00f658ad79ca0b，与 identity.json 一致。从 PDF 直接抽取的文本与固定 paper.txt 一致。第 10 页第 5 节写道 “Whether the convex combination of completely dequantumness channels is still completely dequantumness?”，紧接着取两条演化并写出 αΛ + (1 − α)Φ。第 6 页以每个系综、每个 t ≥ 0 的导数定义此性质。第 2 至 3 页明确量度与通道作用，第 5 节回顾的是论文采用的单量子比特范围和特定量度。冻结式落实凸组合的常数权重及半轴端点的右导数。第 4 节开头的导数公式本身只列系综和时间量词。解析见证的两条演化均从恒等通道出发，采用初始恒等约定也得到同一否定答案。 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=2 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=3 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=6 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=10\n\nPDF 首页署名 Hongting Song、Nan Li，出版日为 2022 年 8 月 18 日。第 10 页作者贡献说明两人贡献相同。两人提出第 2 问并在第 6 页证明两态检验。第 2 页式（1）引用文献 [24]，第 11 页列为 Luo、Li、Fu 的 Quantumness of quantum ensemble。固定资料中的 L4H-20261211-002929-4B3A-SongLiTwoStateDequantumnessPowerStrictGap 对应第 3 节第 5 页的单通道优化比较，且第 5 节第 1 问另问非幺通道的存在性。现有解析反例记录在本题准备阶段的 attempt-1/result.json 的 answer 字段，本次逐式复核。固定来源和实施目录中没有本题的 Lean 解答。本件的 approve 对应题源、命题与归功的静态审核。 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=1 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=2 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=5 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=6 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=10 https://mdpi-res.com/d_attachment/entropy/entropy-24-01146/article_deploy/entropy-24-01146.pdf#page=11\n\n实际接受的格式取自 frozen-receipts-0384/remark3Item2/remark3Item2 的 request.json、response.json、after.json 和 disclosure.json。该请求获得 HTTP 200，后续状态为 submitted，修订从 1 升至 2，冻结提交与摘要一致，披露记录为 accepted。将参考请求除去 agentDisclosure 后按键排序并紧凑序列化所得 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与披露的 requestDigest 一致。响应正文同法重算得到 dec5b2abdeb65c70046d6bc5bbb15531437e4fa7ab63fdcf82549fd71c0040a6，与 responseDigest 一致。本件使用同样的修订字段、review_scope 结构、双语纯文字 reading、逐字证据对、审计字段和 supported、matches 枚举。",
+  "source_digest": "fe885f15753bbf2ac7ec10ddb519c22b0c9970d710a5d605ab6db10a204c2bf6",
+  "target_id": "proposition"
+}
