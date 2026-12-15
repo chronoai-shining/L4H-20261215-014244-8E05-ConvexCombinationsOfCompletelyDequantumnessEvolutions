@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-014244-8E05-ConvexCombinationsOfCompletelyDequantumnessEvolutions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b38851729bc5099bcf7e3d6b6c9803335faa5d027e0043bceac2f9c1c48a4a55",
+      "source": {
+        "revision": "3456794fd14573f76094fa9e4e60574b708d0939",
+        "path": "README.md",
+        "sha256": "fe885f15753bbf2ac7ec10ddb519c22b0c9970d710a5d605ab6db10a204c2bf6",
+        "authors": [
+          "Hongting Song",
+          "Nan Li"
+        ],
+        "locator": "Section Five, page ten of the journal PDF, the second numbered question in the paragraph on problems for further investigation and the following sentence specifying the mixture",
+        "prior_credit": "Song and Li posed the question and proved that the derivative condition for completely dequantumness evolution can be tested on two-state ensembles."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathcal E=((p_i,\\rho_i))_{i=1}^n$ be any finite single-qubit ensemble. The weights satisfy $p_i\\geq 0$ and $\\sum_i p_i=1$, and the states $\\rho_i$ are positive semidefinite complex matrices of trace one. Define its quantumness by\n\n$$\nQ(\\mathcal E)=-\\sum_{i,j=1}^n p_i p_j\\,\\operatorname{tr}\\bigl([\\rho_i,\\rho_j]^2\\bigr),\n\\qquad [A,B]=AB-BA.\n$$\n\nAt each time $t\\geq 0$, an evolution $\\Lambda=(\\Lambda_t)_{t\\geq 0}$ gives a complex-linear, completely positive, trace-preserving map from $M_2(\\mathbb C)$ to itself. It acts on the ensemble by $\\Lambda_t(\\mathcal E)=((p_i,\\Lambda_t(\\rho_i)))_{i=1}^n$. The evolution is completely dequantumness if, for every finite ensemble and every $t\\geq 0$, the derivative $\\frac{d}{dt}Q(\\Lambda_t(\\mathcal E))$ exists and is nonpositive, with the right derivative at time zero.\n\nFor every pair of completely dequantumness evolutions $\\Lambda,\\Phi$ and every fixed weight $\\alpha\\in[0,1]$, is the evolution given by the pointwise mixture $\\Psi_t=\\alpha\\Lambda_t+(1-\\alpha)\\Phi_t$ also completely dequantumness?",
+          "title": "Are completely dequantumness evolutions closed under convex combinations?",
+          "value": "The question determines whether mixing two single-qubit evolutions with fixed probabilities preserves the nonincrease of ensemble quantumness for every input ensemble throughout the evolution."
+        },
+        "zh": {
+          "statement": "设 $\\mathcal E=((p_i,\\rho_i))_{i=1}^n$ 是任意有限单量子比特系综。权重满足 $p_i\\geq 0$ 和 $\\sum_i p_i=1$，各状态 $\\rho_i$ 是迹为一的半正定复矩阵。系综的量子性定义为\n\n$$\nQ(\\mathcal E)=-\\sum_{i,j=1}^n p_i p_j\\,\\operatorname{tr}\\bigl([\\rho_i,\\rho_j]^2\\bigr),\n\\qquad [A,B]=AB-BA.\n$$\n\n演化 $\\Lambda=(\\Lambda_t)_{t\\geq 0}$ 在每个时刻 $t\\geq 0$ 给出从 $M_2(\\mathbb C)$ 到自身的复线性完全正且保迹映射。它对系综的作用为 $\\Lambda_t(\\mathcal E)=((p_i,\\Lambda_t(\\rho_i)))_{i=1}^n$。如果对每个有限系综和每个 $t\\geq 0$，导数 $\\frac{d}{dt}Q(\\Lambda_t(\\mathcal E))$ 都存在且非正，并在零时刻取右导数，则称该演化为完全去量子性演化。\n\n对任意两条完全去量子性演化 $\\Lambda,\\Phi$ 和任意固定权重 $\\alpha\\in[0,1]$，逐时混合 $\\Psi_t=\\alpha\\Lambda_t+(1-\\alpha)\\Phi_t$ 是否仍为完全去量子性演化？",
+          "title": "完全去量子性演化在凸组合下封闭吗？",
+          "value": "此问题判定以固定概率混合两条单量子比特演化，是否仍能使每个输入系综的量子性在整个演化过程中单调不增。"
+        }
+      }
+    }
+  }
 }
